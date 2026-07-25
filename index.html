@@ -3,367 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Quest</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=MedievalSharp&display=swap" rel="stylesheet">
-
+<title>Weekend Quest</title>
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-    background:#0f172a;
-    color:white;
-    font-family:'MedievalSharp',cursive;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-    overflow:hidden;
+margin:0;
+font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+background:#07111f;
+color:#fff;
+min-height:100vh;
+overflow-x:hidden;
 }
-
-.screen{
-    width:90%;
-    max-width:750px;
-    text-align:center;
-    animation:fade .8s;
+body::before{
+content:"";
+position:fixed;inset:0;
+background:
+radial-gradient(circle at 20% 30%,rgba(255,255,255,.9) 1px,transparent 2px),
+radial-gradient(circle at 80% 20%,rgba(255,255,255,.8) 1px,transparent 2px),
+radial-gradient(circle at 40% 70%,rgba(255,255,255,.7) 1px,transparent 2px),
+radial-gradient(circle at 70% 80%,rgba(255,255,255,.8) 1px,transparent 2px);
+background-size:220px 220px;
+animation:stars 25s linear infinite;
+opacity:.5;
+pointer-events:none;
 }
-
-.hidden{
-    display:none;
-}
-
+@keyframes stars{from{transform:translateY(0)}to{transform:translateY(220px)}}
+.wrap{max-width:760px;margin:0 auto;padding:20px}
 .card{
-    background:#1e293b;
-    border:3px solid gold;
-    border-radius:20px;
-    padding:35px;
-    box-shadow:0 0 30px rgba(255,215,0,.4);
+margin:30px auto;
+background:#172235;
+border:2px solid #d8b14c;
+border-radius:18px;
+padding:24px;
+box-shadow:0 0 30px rgba(216,177,76,.3);
 }
-
-h1,h2,h3{
-    font-family:'Cinzel',serif;
-    margin-bottom:15px;
-}
-
-.quest{
-    color:gold;
-    font-size:42px;
-    animation:pulse 1.5s infinite alternate;
-}
-
-@keyframes pulse{
-    from{ text-shadow:0 0 5px gold; }
-    to{ text-shadow:0 0 25px gold; }
-}
-
-@keyframes fade{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.progress{
-    width:100%;
-    height:24px;
-    background:#333;
-    border-radius:20px;
-    overflow:hidden;
-    margin-top:25px;
-}
-
-.bar{
-    width:0%;
-    height:100%;
-    background:gold;
-    transition:width .08s linear;
-}
-
+.hidden{display:none}
+h1,h2,h3{text-align:center}
+.quest{color:#ffd54a;text-shadow:0 0 15px #ffd54a}
+.progress{height:18px;background:#333;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ffd54a,#fff08a)}
 button{
-    border:none;
-    padding:15px 30px;
-    border-radius:12px;
-    margin:12px;
-    cursor:pointer;
-    font-size:18px;
+width:100%;
+padding:16px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
 }
-
-.yes{
-    background:#2ecc71;
-    color:white;
-}
-
-.no{
-    background:#d62828;
-    color:white;
-}
-
-button:hover{
-    transform:scale(1.05);
-}
-
-ul{
-    list-style:none;
-    text-align:left;
-    display:inline-block;
-    margin-top:20px;
-}
-
-li{
-    margin:15px 0;
-    font-size:20px;
-}
-
-label{
-    cursor:pointer;
-}
-
-#achievement{
-    margin-top:30px;
-    display:none;
-    animation:fade .7s;
-}
-
-.small{
-    opacity:.8;
-    margin-bottom:15px;
-}
+.yes{background:#2faa52;color:#fff}
+.no{background:#b62d2d;color:#fff}
+label{display:block;padding:12px 0;font-size:18px}
+#reward{display:none;margin-top:25px;text-align:center}
 </style>
-
 </head>
-
 <body>
+<div class="wrap">
 
-<!-- LOADING -->
-
-<div id="loading" class="screen">
-
+<div id="load" class="card">
 <h2>📡 Incoming Transmission...</h2>
-
-<p id="status">Decrypting quest... 0%</p>
-
-<div class="progress">
-<div class="bar" id="bar"></div>
+<p id="txt">Decrypting quest... 0%</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
 </div>
 
-</div>
-
-<!-- QUEST -->
-
-<div id="quest" class="screen hidden">
-
-<div class="card">
-
-<div class="quest">
-✨ YOU HAVE A NEW QUEST ✨
-</div>
-
-<br>
-
+<div id="quest" class="card hidden">
+<h1 class="quest">✨ YOU HAVE A NEW QUEST ✨</h1>
 <h2>📜 Weekend Adventure</h2>
-
-<p class="small"><i>A mysterious quest has appeared...</i></p>
-
+<p><i>A mysterious quest has appeared...</i></p>
 <h3>🧙 Quest Giver</h3>
-
 <h2>🐻 Möhkis</h2>
-
-<p style="margin:20px 0;line-height:1.7">
-
-A mysterious companion known only as
-<b>Möhkis</b>
-is looking for a fearless adventurer.
-
-<br><br>
-
-Rumors tell of breathtaking views,
-tasty food,
-cozy evenings
-and unforgettable memories.
-
-<br><br>
-
-<b>Will you accept the quest?</b>
-
-</p>
-
-<h3>🏆 Rewards</h3>
-
-❤️ +100 Relationship XP<br>
-😂 +250 Happiness<br>
-🍔 Well Fed Buff<br>
-📸 New Memories<br>
-✨ Secret Reward
-
-<br><br>
-
-<button class="yes" onclick="acceptQuest()">
-🟢 Accept Quest
-</button>
-
-<button class="no" onclick="declineQuest()">
-🔴 Not Now
-</button>
-
-</div>
-
-</div>
-
-<!-- ACCEPTED -->
-
-<div id="accepted" class="screen hidden">
-
-<div class="card">
-
-<h1 class="quest">
-QUEST ACCEPTED!
-</h1>
-
-<br>
-
-<h2>🎒 Main Objectives</h2>
-
-<ul>
-
-<li><label><input type="checkbox" onchange="checkDone()"> Pack your backpack</label></li>
-
-<li><label><input type="checkbox" onchange="checkDone()"> Gather your potions (Snacks & Food)</label></li>
-
-<li><label><input type="checkbox" onchange="checkDone()"> Charge your communication crystal 📱</label></li>
-
-<li><label><input type="checkbox" onchange="checkDone()"> Prepare your equipment 👕</label></li>
-
-<li><label><input type="checkbox" onchange="checkDone()"> Meet Möhkis at the quest location ❤️</label></li>
-
-</ul>
-
-<div id="achievement">
-
-<h2>🏆 Achievement Unlocked!</h2>
-
-<h1>Adventure Duo</h1>
-
-<p style="margin-top:15px">
-
-"The greatest adventures are always better together."
-
-</p>
-
-<br>
-
-<h2>❤️ +1000 Relationship XP</h2>
-
-<br>
-
-<h2>💖 Secret Reward Unlocked</h2>
-
 <p>
-
-Spend an amazing weekend together.
-
+A mysterious companion known only as <b>Möhkis</b> is looking for a fearless adventurer.<br><br>
+Rumors tell of breathtaking views, tasty food, cozy evenings and unforgettable memories.<br><br>
+<b>Will you accept the quest?</b>
 </p>
+<h3>🏆 Rewards</h3>
+<p>❤️ +100 Relationship XP<br>😂 +250 Happiness<br>🍔 Well Fed Buff<br>📸 New Memories<br>✨ Secret Reward</p>
 
+<button class="yes" onclick="acceptQuest()">🟢 Accept Quest</button>
+<button class="no" id="decline" onclick="declineQuest()">🔴 Not Now</button>
 </div>
 
+<div id="accepted" class="card hidden">
+<h1 class="quest">QUEST ACCEPTED!</h1>
+
+<label><input type="checkbox" onchange="done()"> 🎒 Pack your backpack</label>
+<label><input type="checkbox" onchange="done()"> 🧃 Gather your potions (Snacks & Food)</label>
+<label><input type="checkbox" onchange="done()"> 📱 Charge your communication crystal</label>
+<label><input type="checkbox" onchange="done()"> 👕 Prepare your equipment</label>
+<label><input type="checkbox" onchange="done()"> ❤️ Meet Möhkis at the quest location</label>
+
+<div id="reward">
+<h2>🏆 Achievement Unlocked!</h2>
+<h1>Adventure Duo ❤️</h1>
+<p>"The greatest adventures are always better together."</p>
+<h2>💖 Secret Reward</h2>
+<p>Spend an amazing weekend together.</p>
+</div>
 </div>
 
 </div>
 
 <script>
-
-let progress=0;
-
-let timer=setInterval(()=>{
-
-progress++;
-
-document.getElementById("bar").style.width=progress+"%";
-
-document.getElementById("status").innerHTML="Decrypting quest... "+progress+"%";
-
-if(progress>=100){
-
-clearInterval(timer);
-
+let p=0;
+let t=setInterval(()=>{
+p++;
+bar.style.width=p+"%";
+txt.textContent="Decrypting quest... "+p+"%";
+if(p>=100){
+clearInterval(t);
 setTimeout(()=>{
-
-document.getElementById("loading").classList.add("hidden");
-
-document.getElementById("quest").classList.remove("hidden");
-
-},600);
-
+load.classList.add("hidden");
+quest.classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+},500);
 }
-
-},30);
+},25);
 
 let tries=0;
-
 function declineQuest(){
-
 tries++;
-
 if(tries==1){
-
 alert("⚠️ Quest cannot be abandoned before accepting.");
-
-}
-
-else if(tries==2){
-
+}else if(tries==2){
 alert("🐻 Möhkis used Charm!\n\nIt's super effective ❤️");
-
+}else{
+let b=document.getElementById("decline");
+b.textContent="❤️ Fine... Accept Quest";
+b.className="yes";
+b.onclick=acceptQuest;
 }
-
-else{
-
-document.querySelector(".no").innerHTML="❤️ Fine... Accept Quest";
-
-document.querySelector(".no").className="yes";
-
-document.querySelector(".no").onclick=acceptQuest;
-
-}
-
 }
 
 function acceptQuest(){
-
-document.getElementById("quest").classList.add("hidden");
-
-document.getElementById("accepted").classList.remove("hidden");
-
+quest.classList.add("hidden");
+accepted.classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function checkDone(){
-
-let boxes=document.querySelectorAll("input[type=checkbox]");
-
-let done=true;
-
-boxes.forEach(box=>{
-
-if(!box.checked) done=false;
-
-});
-
-if(done){
-
-document.getElementById("achievement").style.display="block";
-
+function done(){
+const all=[...document.querySelectorAll("input")].every(x=>x.checked);
+if(all){
+reward.style.display="block";
+window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
-
 }
-
 </script>
-
 </body>
 </html>
